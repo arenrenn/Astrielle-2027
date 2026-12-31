@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astrielle — New Year 2027</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="sky"></div>
+  <div class="moon"></div>
+  <div id="meteors"></div>
+  <canvas id="fireworks"></canvas>
+
+  <audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="musicBtn" class="music-btn">
+    ♫ MUSIC OFF
+  </button>
+
+ <!-- COVER -->
+<section id="cover" class="scene active">
+
+  <div class="cover-content">
+
+    <button onclick="startJourney()">
+      START JOURNEY
+    </button>
+
+  </div>
+
+</section>
+
+  <!-- OPENING ANIMATION -->
+  <section id="opening" class="scene">
+    <img id="openingGif" src="astrielle-opening.gif">
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section id="countdownScene" class="scene">
+    <h1 class="year">2027</h1>
+    <p>A NEW CHAPTER IS WAITING</p>
+
+    <div class="countdown">
+      <div><strong id="days">00</strong><span>DAYS</span></div>
+      <div><strong id="hours">00</strong><span>HOURS</span></div>
+      <div><strong id="minutes">00</strong><span>MINUTES</span></div>
+      <div><strong id="seconds">00</strong><span>SECONDS</span></div>
+    </div>
+
+    <button onclick="showScene('letterScene')">
+      CONTINUE
+    </button>
+  </section>
+
+  <!-- SURAT -->
+  <section id="letterScene" class="scene">
+    <p>YOU HAVE A LETTER</p>
+
+    <div class="envelope" onclick="openLetter()">
+      <div class="flap"></div>
+      <div class="envelope-body">✦</div>
+    </div>
+
+    <p>Tap the envelope</p>
+
+    <div id="letter" class="letter">
+      <h1>Happy New Year!</h1>
+      <p>
+        Selamat Datang di Tahun 2027.
+      </p>
+        Semoga tahun ini membawa banyak kebahagiaan,
+        cerita baru, kesempatan baru, dan hal-hal baik
+        yang selama ini kamu tunggu.
+      </p>
+      <p>
+        Nggak harus menjadi sempurna.
+        Bertumbuh dengan langkahmu sendiri juga
+        merupakan sebuah pencapaian.
+      </p>
+      <p>
+        Thank you for the kindness, the patience, and the presence you gave-whether you knew it or not. As the new year begins, I hope it brings you peace, healing, and softer days. You deserve good things even after everything.
+      </p>
+      <p>
+        May the new year be kinder to your heart. You deserve that-and so much more.
+      </p>
+      <button onclick="showScene('wishScene')">
+        NEXT CHAPTER
+      </button>
+    </div>
+  </section>
+
+  <!-- CHOOSE YOUR STAR -->
+  <section id="wishScene" class="scene">
+    <h1>Choose Your Star</h1>
+    <p>Pilih satu harapan untuk tahun ini.</p>
+
+    <div class="stars">
+      <button onclick="chooseStar('Happiness')">✦</button>
+      <button onclick="chooseStar('Success')">✦</button>
+      <button onclick="chooseStar('New Beginnings')">✦</button>
+      <button onclick="chooseStar('Peace')">✦</button>
+    </div>
+
+    <h2 id="wishResult"></h2>
+
+    <button onclick="showScene('capsuleScene')">
+      TIME CAPSULE
+    </button>
+  </section>
+
+  <!-- TIME CAPSULE -->
+  <section id="capsuleScene" class="scene">
+    <h1>Midnight Time Capsule</h1>
+
+    <p>Tinggalkan pesan untuk dirimu di masa depan.</p>
+
+    <input id="sender" placeholder="Namamu">
+
+    <textarea id="message"
+      placeholder="Tulis harapanmu di sini..."></textarea>
+
+    <button onclick="saveCapsule()">SEAL THE MESSAGE</button>
+
+    <p id="capsuleStatus"></p>
+
+    <button onclick="finishJourney()">FINISH JOURNEY</button>
+  </section>
+
+  <!-- PENUTUP -->
+  <section id="finalScene" class="scene">
+    <h1 class="year">Happy New Year!</h1>
+    <p>May your universe be filled with beautiful things.</p>
+
+    <button onclick="launchFireworks()">
+      CELEBRATE
+    </button>
+
+    <button onclick="location.reload()">
+      RESTART JOURNEY
+    </button>
+  </section>
+
+  <script src="script.js"></script>
+
+</body>

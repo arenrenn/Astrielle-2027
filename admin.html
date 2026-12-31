@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astrielle Admin</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body{
+      overflow:auto;
+      padding:30px;
+    }
+
+    .admin{
+      max-width:800px;
+      margin:auto;
+    }
+
+    .message-card{
+      padding:20px;
+      margin:15px 0;
+      background:#171634;
+      border:1px solid #a99aff55;
+      border-radius:15px;
+    }
+
+    .message-card p{
+      white-space:pre-wrap;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="sky"></div>
+
+  <div class="admin">
+    <h1>ASTRIELLE ADMIN</h1>
+
+    <p>Midnight Time Capsule Messages</p>
+
+    <button onclick="loadMessages()">REFRESH</button>
+
+    <button onclick="clearMessages()">HAPUS PESAN</button>
+
+    <div id="messages"></div>
+  </div>
+
+  <script>
+    function loadMessages(){
+      const messages = JSON.parse(
+        localStorage.getItem("astrielleMessages") || "[]"
+      );
+
+      const container = document.getElementById("messages");
+
+      container.innerHTML = "";
+
+      if(messages.length === 0){
+        container.textContent = "Belum ada pesan.";
+        return;
+      }
+
+      messages.forEach(item=>{
+        const card = document.createElement("div");
+        card.className = "message-card";
+
+        const name = document.createElement("h3");
+        name.textContent = item.sender;
+
+        const message = document.createElement("p");
+        message.textContent = item.message;
+
+        const date = document.createElement("small");
+        date.textContent = item.date;
+
+        card.append(name,message,date);
+        container.appendChild(card);
+      });
+    }
+
+    function clearMessages(){
+      if(confirm("Hapus semua pesan?")){
+        localStorage.removeItem("astrielleMessages");
+        loadMessages();
+      }
+    }
+
+    loadMessages();
+  </script>
+
+</body>
+</html>
